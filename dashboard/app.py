@@ -1,5 +1,4 @@
 import streamlit as st
-import pandas as pd
 import plotly.express as px
 import numpy as np
 import os
@@ -8,9 +7,11 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.pagesizes import A4
 from pathlib import Path
+import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-data = pd.read_csv(BASE_DIR / "outputs" / "advanced" / "enhanced_data.csv")
+file_path = BASE_DIR / "outputs" / "advanced" / "enhanced_data.csv"
+data = pd.read_csv(file_path)
 st.set_page_config(layout="wide")
 
 # ---------- GLOBAL UI FIXES ----------
