@@ -7,6 +7,9 @@ import io
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.pagesizes import A4
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
+data = pd.read_csv(BASE_DIR / "data" / "customers.csv")
 
 st.set_page_config(layout="wide")
 
