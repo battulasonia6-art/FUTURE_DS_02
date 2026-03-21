@@ -9,9 +9,7 @@ from reportlab.lib.pagesizes import A4
 from pathlib import Path
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-file_path = BASE_DIR / "outputs" / "advanced" / "enhanced_data.csv"
-data = pd.read_csv(file_path)
+
 st.set_page_config(layout="wide")
 
 # ---------- GLOBAL UI FIXES ----------
@@ -64,8 +62,9 @@ div.stDownloadButton > button {
 # ---------- LOAD DATA ----------
 @st.cache_data
 def load_data():
-    path = "../outputs/advanced/enhanced_data.csv"
-    df = pd.read_csv(path)
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    file_path = BASE_DIR / "outputs" / "advanced" / "enhanced_data.csv"
+    df = pd.read_csv(file_path)
     df.columns = df.columns.str.strip().str.lower()
     for col in ["tenure","monthlycharges","totalcharges"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
